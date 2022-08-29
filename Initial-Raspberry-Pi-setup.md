@@ -78,3 +78,17 @@ cp .env.example .env
 ```
 
 Update the .env file.
+
+# Start everything
+
+`docker-compose up --build -d`
+
+# Enable backups
+
+`crontab -e`
+
+Add:
+
+```
+0 */6 * * * /root/intranet/bin/backup-volume vaultwarden intranet_vaultwarden_data vaultwarden
+```
