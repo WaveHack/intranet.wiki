@@ -1,1 +1,1 @@
-Welcome to the intranet wiki!
+See sidebar -->
