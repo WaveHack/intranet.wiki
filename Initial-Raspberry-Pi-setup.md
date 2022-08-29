@@ -1,73 +1,73 @@
-# Install OS
+# Installing the OS
 
-Download & install Raspberry Pi OS Lite (64-bit).
+Download & write Raspberry Pi OS Lite (64-bit) to Micro SD and boot it.
 
-Login with: pi/raspberry
+Optionally set keyboard layout.
 
-Set up Wi-Fi & locale settings with  `sudo raspi-config`
+Create your user ($USER) on first boot.
 
-# Set up user accounts
+`sudo raspi-config`
 
-Set root password with `sudo passwd`
+* System Options
+    * Set up wifi
+    * Set hostname ($HOSTNAME)
+    * Set login to 'B1 Console' (no autologin)
+* Interface Options
+    * Enable SSH server
+* Localisation[sic] Options
+    * Set locale (en_US.UTF-8)
+    * Set timezone
 
-Login as root
+Exit out of raspi-config.
 
-Remove default pi user with `deluser --remove-home pi`
+Update system:
 
-## Enable SSH as root
+`sudo apt update && sudo apt upgrade`
 
-/etc/ssh/sshd_config: `PermitRootLogin Yes`
+Get Raspberry Pi's IP address ($IP) with `ip addr`.
 
-`systemctl reload ssh`
+Reboot.
 
-Optional: Connect the Raspberry Pi to ethernet at this point. Else you probably want to update the workstation ssh config later.
+# Connecting from your workstation
 
-Get Raspberry Pi's IP address with `ip addr`
-
-Set up ~/.ssh/config entry on workstation:
+Set up ~/.ssh/config entry on your workstation:
 
 ```
 HostName pi
-    HostName: $ip_addr
-    User root
+    HostName: $IP
+    User $USER
 ```
 
 Run `ssh-copy-id pi` from workstation
 
 Test SSH connection with `ssh pi`
 
-Edit: /etc/ssh/sshd_config: `#PermitRootLogin: prohibit-password`
+Disconnect monitor and keyboard from Raspberry Pi and plug in ethernet if you haven't done so already.
 
-`systemctl reload ssh`
+# Installing software
 
-Disconnect monitor + keyboard from Raspberry Pi
+System packages:
 
-# System packages
+`sudo apt install git git-crypt python3-pip vim`
 
-```
-apt update
-apt upgrade
-apt install git git-crypt python3-pip vim
-```
-
-# Install Docker & Docker Compose
+Docker & Docker Compose:
 
 `curl --silent --show-error --location https://get.docker.com | sh`
 
 `pip3 install docker-compose`
 
-# Download & set up repository
+# Set up repository
 
 Prerequisites: Valid GPG key to unlock git-crypt
 
-Workstation:
+On your workstation:
 
 ```
 git-crypt export-key ./git-crypt.key
 scp git-crypt.key pi:~/
 ```
 
-Raspberry Pi:
+On the Raspberry Pi:
 
 ```bash
 cd # to /root
@@ -79,15 +79,13 @@ cp .env.example .env
 
 Update the .env file.
 
-# Start everything
+Start everything with: `docker-compose up -d`
 
-`docker-compose up --build -d`
+# Enabling backups
 
-# Enable backups
+Add a crontab entry with: `crontab -e`
 
-`crontab -e`
-
-Add:
+Insert at the bottom:
 
 ```
 0 */6 * * * /root/intranet/bin/backup-volume vaultwarden intranet_vaultwarden_data vaultwarden
