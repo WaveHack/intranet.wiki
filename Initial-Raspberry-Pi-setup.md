@@ -70,8 +70,8 @@ scp git-crypt.key pi:~/
 On the Raspberry Pi:
 
 ```bash
-cd # to /root
-git clone https://github.com/WaveHack/intranet
+cd ~
+git clone https://github.com/WaveHack/intranet.git
 cd intranet
 git-crypt unlock ../git-crypt.key
 cp .env.example .env
