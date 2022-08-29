@@ -1,6 +1,6 @@
-# Set up OS
+# Install OS
 
-Download & install Raspberry Pi OS Lite
+Download & install Raspberry Pi OS Lite.
 
 Login with: pi/raspberry
 
@@ -14,7 +14,7 @@ Login as root
 
 Remove default pi user with `deluser --remove-home pi`
 
-### Enable SSH as root
+## Enable SSH as root
 
 /etc/ssh/sshd_config: `PermitRootLogin Yes`
 
