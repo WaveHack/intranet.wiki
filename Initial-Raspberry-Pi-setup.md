@@ -1,6 +1,6 @@
 # Install OS
 
-Download & install Raspberry Pi OS Lite.
+Download & install Raspberry Pi OS Lite (64-bit).
 
 Login with: pi/raspberry
 
